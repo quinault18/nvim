@@ -24,7 +24,7 @@ return {
     -- run with --nocapture by default via rust-analyzer's runnables settings.
     -- stylua: ignore
     keys = {
-      { "<leader>tc", function() require("neotest").run.run() end, desc = "Run Nearest (Neotest)" },
+      { "<leader>tt", function() require("neotest").run.run() end, desc = "Run Nearest (Neotest)" },
       { "<leader>tf", function() require("neotest").run.run(vim.fn.expand("%")) end, desc = "Run File (Neotest)" },
       { "<leader>to", function() require("neotest").output.open({ enter = true, auto_close = true }) end, desc = "Show Output (Neotest)" },
       { "<leader>ts", function() require("neotest").summary.toggle() end, desc = "Toggle Summary (Neotest)" },
