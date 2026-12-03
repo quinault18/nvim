@@ -16,3 +16,16 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.b[ev.buf].autoformat = true
   end,
 })
+
+-- Soft-wrap prose nicely in markdown buffers (rendered view needs conceallevel 2).
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("markdown_prose", { clear = true }),
+  pattern = { "markdown", "markdown.mdx" },
+  callback = function()
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+    vim.opt_local.breakindent = true
+    vim.opt_local.conceallevel = 2
+    vim.opt_local.colorcolumn = ""
+  end,
+})
